@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://8ell7fovg83k" path="res://Script/enemy.gd" id="1_1f0kj"]
 [ext_resource type="Texture2D" uid="uid://coo0gbrgst8eb" path="res://Sprite/tailor.png" id="1_hghv2"]
+[ext_resource type="PackedScene" uid="uid://dggjxoaa7enbs" path="res://Scenes/swin.tscn" id="2_0830c"]
 [ext_resource type="Script" uid="uid://bhf0kju201mt" path="res://Script/ai.gd" id="3_afpow"]
 [ext_resource type="Script" uid="uid://clprqswv4q7fl" path="res://Script/raycasting.gd" id="4_287tu"]
 
@@ -33,6 +34,7 @@ animations = [{
 [node name="enemy" type="CharacterBody2D" unique_id=614671796 groups=["enemies", "obstacle"]]
 collision_mask = 0
 script = ExtResource("1_1f0kj")
+swin = ExtResource("2_0830c")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2025571682]
 shape = SubResource("RectangleShape2D_1f0kj")
@@ -60,5 +62,7 @@ target_position = Vector2(0, -32)
 
 [node name="Left" type="RayCast2D" parent="raycasting" unique_id=188895047]
 target_position = Vector2(-32, 0)
+
+[node name="spwnpoint" type="Marker2D" parent="." unique_id=1912141786]
 
 [connection signal="ping" from="raycasting" to="Ai" method="_on_raycasting_ping"]

@@ -1,6 +1,7 @@
 extends Node2D
 
 signal done
+signal atk()
 @export var actor : CharacterBody2D
 @export var player : CharacterBody2D
 var buffer = 0
@@ -9,11 +10,12 @@ var prepped = false
 
 func _ready() -> void:
 	done.connect(TurnManager.counter)
+	atk.connect(actor.attack)
 	randomize()
 
 func _physics_process(delta: float) -> void:
 	if TurnManager.myturn == false:
-		if buffer >= 1:
+		if buffer >= 0.5:
 			action()
 			buffer = 0
 		else :
@@ -58,4 +60,9 @@ func movement():
 	done.emit()
 
 func attack():
-	pass
+	var res
+	for b in colliding:
+		if colliding[b] == [&"players"]:
+			res = b
+	atk.emit(res)
+	done.emit()
